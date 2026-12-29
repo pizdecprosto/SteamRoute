@@ -1,0 +1,78 @@
+name: SteamRoute Windows UI smoke test
+on:
+  push:
+    branches: [verify-v2]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check standalone app and navigation on a clean Windows profile
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = Resolve-Path release/SteamRoute-2.0.0.exe
+          if ((Get-FileHash $exe).Hash -ne 'b97291623e11c7fb6b54cf92269bcbd8c130327156fcdc704d8ef9ae4128bef8') {throw 'Checksum mismatch'}
+          Add-Type -AssemblyName System.Drawing
+          Add-Type @'
+          using System;
+          using System.Runtime.InteropServices;
+          public class UI {
+           [DllImport("user32.dll")] public static extern IntPtr SendMessage(IntPtr h,int m,IntPtr w,IntPtr l);
+           [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h,IntPtr dc,uint flags);
+          }
+          '@
+          $ini=Join-Path $env:LOCALAPPDATA 'SteamRoute\settings.ini'
+          $p=Start-Process $exe -PassThru
+          Start-Sleep 3
+          $p.Refresh()
+          $h=$p.MainWindowHandle
+          if(!$h){throw "No window, exit code $($p.ExitCode)"}
+          function ClickAt($x,$y){
+            $pos=[IntPtr](65536*$y+$x)
+            [void][UI]::SendMessage($h,513,[IntPtr]1,$pos)
+            [void][UI]::SendMessage($h,514,[IntPtr]0,$pos)
+            Start-Sleep -Milliseconds 400
+          }
+          function CapturePage($name){
+            $b=[Drawing.Bitmap]::new(800,620)
+            $g=[Drawing.Graphics]::FromImage($b)
+            $dc=$g.GetHdc()
+            [void][UI]::PrintWindow($h,$dc,1)
+            $g.ReleaseHdc($dc)
+            $g.Dispose()
+            $b.Save("$PWD\$name.png",[Drawing.Imaging.ImageFormat]::Png)
+            $b.Dispose()
+            $raw=[Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD\$name.png"))
+            for($i=0;$i -lt $raw.Length;$i+=4800){Write-Host "SCREEN-$name-$i=$($raw.Substring($i,[Math]::Min(4800,$raw.Length-$i)))"}
+          }
+          if(!(Select-String -Quiet -Path $ini -Pattern '^SetupStep=1')){throw 'Missing welcome step'}
+          CapturePage setup
+          ClickAt 88 568
+          if(!(Select-String -Quiet -Path $ini -Pattern '^SetupStep=0')){throw 'Cannot finish onboarding'}
+          CapturePage home
+          ClickAt 568 40
+          ClickAt 381 567
+          ClickAt 90 166
+          ClickAt 640 565
+          if(!(Select-String -Quiet -Path $ini -Pattern '^ExceptMask=1$')){throw 'Cannot edit exceptions'}
+          ClickAt 655 110
+          ClickAt 372 567
+          ClickAt 385 165
+          ClickAt 640 565
+          if(!(Select-String -Quiet -Path $ini -Pattern '^OnlyMask=2$')){throw 'Cannot edit allowlist'}
+          CapturePage rules
+          ClickAt 441 40
+          ClickAt 244 176
+          if(!(Select-String -Quiet -Path $ini -Pattern '^History=1$')){throw 'History toggle'}
+          ClickAt 716 40
+          ClickAt 502 164
+          if(!(Select-String -Quiet -Path $ini -Pattern '^Accent=3$')){throw 'Accent toggle'}
+          CapturePage settings
+          $p.Refresh()
+          if($p.HasExited){throw "Unexpected exit $($p.ExitCode)"}
+          Stop-Process -Id $p.Id
+          Write-Host "PASS setup home rules history settings"

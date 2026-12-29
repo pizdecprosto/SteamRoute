@@ -14,8 +14,8 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $exe = Resolve-Path release/SteamRoute-2.0.0.exe
-          if ((Get-FileHash $exe).Hash -ne 'b97291623e11c7fb6b54cf92269bcbd8c130327156fcdc704d8ef9ae4128bef8') {throw 'Checksum mismatch'}
+          $exe = Resolve-Path release/SteamRoute-2.0.1.exe
+          if ((Get-FileHash $exe).Hash -ne '178975da762c620f624af536e62a2acf3fc8ef54cad216e45affa5146a63d6e9') {throw 'Checksum mismatch'}
           Add-Type -AssemblyName System.Drawing
           Add-Type @'
           using System;
@@ -65,6 +65,16 @@ jobs:
           ClickAt 640 565
           if(!(Select-String -Quiet -Path $ini -Pattern '^OnlyMask=2$')){throw 'Cannot edit allowlist'}
           CapturePage rules
+          [void][UI]::SendMessage($h,512,[IntPtr]0,[IntPtr](65536*569+350))
+          Start-Sleep -Milliseconds 120
+          CapturePage hover
+          Start-Sleep -Milliseconds 183
+          CapturePage later
+          $a=[Drawing.Bitmap]::new("$PWD/hover.png")
+          $b=[Drawing.Bitmap]::new("$PWD/later.png")
+          foreach($x in 300..500){foreach($y in 555..583){if($a.GetPixel($x,$y).ToArgb() -ne $b.GetPixel($x,$y).ToArgb()){throw 'Moving button content'}}}
+          $a.Dispose()
+          $b.Dispose()
           ClickAt 441 40
           ClickAt 244 176
           if(!(Select-String -Quiet -Path $ini -Pattern '^History=1$')){throw 'History toggle'}

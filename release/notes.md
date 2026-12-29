@@ -1,3 +1,3 @@
-**Rules → Add pages** now uses a custom rounded plus icon. The icon and label stay centered and still on hover. The subtle border highlight remains.
+Smoother tab transitions. The selection glides in and out, page content fades between tabs, and quick clicks continue from the current frame.
 
-**Правила → Добавить страницы**. Убрали тряску при наведении. Плюс теперь нарисован линиями со скруглёнными концами и выровнен по центру вместе с надписью. Мягкий перелив рамки сохранили.
+Переходы между вкладками стали плавнее. Подсветка мягко разгоняется и замедляется, содержимое меняется постепенно. При быстром переключении движение продолжается с текущего кадра.

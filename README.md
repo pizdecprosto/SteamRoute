@@ -1,63 +1,67 @@
-# SteamRoute
+# SteamRoute 2.0
 
-[English](#steamroute) · [Русский](#русский)
+[English](#steamroute-20) · [Русский](#русский) · [Download for Windows x64](https://github.com/pizdecprosto/SteamRoute/releases/latest)
 
-Open Steam links directly in the desktop client.
+Open Steam links from Discord, Telegram and other apps in the desktop client. Choose which Steam pages stay in your browser. Other websites go to the browser you select.
 
-[**Download the latest Windows x64 release**](https://github.com/pizdecprosto/SteamRoute/releases/latest) · [Release history](https://github.com/pizdecprosto/SteamRoute/releases)
-
-## Features
-
-- Open Steam Community, Workshop and Store links from external applications in Steam.
-- Choose automatic routing, Ctrl + Click or browser-only mode.
-- Browser extensions: Chrome is not yet available; Firefox is awaiting approval (separate settings).
-- Light and dark themes; English, Russian, Ukrainian and Polish.
-- System tray, optional Windows startup and in-app updates.
-- Portable single-file Windows x64 executable — free to use.
+<img src="docs/home.png" width="49%" alt="SteamRoute routing modes"> <img src="docs/rules.png" width="49%" alt="Only selected pages">
 
 ## Getting started
 
-1. Download the EXE from **Releases** and save it in a permanent location.
-2. Run SteamRoute. For system-wide link handling, use **Configure system links** and select SteamRoute for HTTP and HTTPS in Windows Settings. This step is optional for browser extensions.
-3. Choose your routing mode. Click **Test link** to test your configuration.
-4. Starting with 1.0.2, click **Update** when a new release is available. The app downloads, verifies, replaces the EXE and restarts. Settings are saved in `%LOCALAPPDATA%\SteamRoute`. To upgrade from older versions, replace the EXE manually once.
+1. Save the single EXE in a permanent folder you can write to. Run it and choose your everyday browser.
+2. Follow the guide to select **SteamRoute** for **HTTP** and **HTTPS** in Windows Settings.
+3. Test the link to the **viois** Steam profile and tell the guide where it opened. Reopen the guide anytime from **Settings → Setup guide**.
 
-SteamRoute checks for releases when it starts and every six hours while running, unless automatic checks are disabled. Updates are installed only after you click Update. SteamRoute checks the matching release asset's size and SHA-256 digest from GitHub and attempts to restore the previous EXE if the new one cannot launch. Keep the executable in a folder writable by your Windows user.
+## How links open
 
-## Requirements
+- **Home** lets you open Steam links in Steam, always use the browser or hold a key of your choice. Some apps handle shortcuts themselves.
+- **Rules** offers two independently saved lists. Exceptions stay in the browser. Only selected limits Steam to the categories you pick. Choose one or more of 21 categories with **+ Add pages**. Rules never override browser-only mode or the key requirement. Unmarked sharedfiles links count as Workshop.
+- **History** is off by default. Enable it to search recent Steam links, delete entries or keep them for 7, 30 or 90 days. Sensitive pages such as trades are excluded. Optional previews request public page data from Steam for new eligible entries.
+- **Settings** includes four languages (English, Russian, Ukrainian and Polish), two themes, seven accent colors, Windows startup and update checks. Closing the window keeps SteamRoute in the tray.
 
-Windows 10/11 x64 and the installed Steam client. The executable is unsigned, and Windows may show a SmartScreen prompt. Automatic checks use GitHub; the utility does not collect browsing history or analytics.
+Browser extensions have separate settings. They offer an **Open in Steam** button on supported pages. Manual setup for Chrome and Firefox is available in Settings. Permanent installation in standard Firefox requires a signed extension.
 
-SteamRoute is an independent utility, not affiliated with Valve Corporation.
+## Updates and local data
+
+Version 1.0.2 and later can update in place. Choose **Update** to download, verify the size and SHA-256 against the GitHub release, replace the EXE and restart. Earlier versions need one manual replacement. Automatic checks run at launch and every six hours unless disabled.
+
+Settings and optional history are stored in `%LOCALAPPDATA%\SteamRoute` as `settings.ini` and `history.db`. Before removing SteamRoute, restore your browser for HTTP and HTTPS.
+
+Windows 10/11 x64 and the Steam desktop client are required. The EXE is unsigned and may trigger SmartScreen. SteamRoute is independent of Valve Corporation.
+
+[Support](mailto:steamroute.support@gmail.com) · [Release history](https://github.com/pizdecprosto/SteamRoute/releases)
 
 ---
 
 ## Русский
 
-Открывайте ссылки Steam непосредственно в клиенте Steam.
+[**Скачать для Windows x64**](https://github.com/pizdecprosto/SteamRoute/releases/latest)
 
-[**Скачать последнюю версию для Windows x64**](https://github.com/pizdecprosto/SteamRoute/releases/latest) · [История версий](https://github.com/pizdecprosto/SteamRoute/releases)
+SteamRoute открывает ссылки Steam из Discord, Telegram и других приложений в клиенте Steam. Вы выбираете, какие страницы Steam оставить в браузере. Остальные сайты открываются в выбранном браузере.
 
-### Возможности
+<img src="docs/setup.png" width="49%" alt="Выбор браузера"> <img src="docs/settings.png" width="49%" alt="Настройки SteamRoute">
 
-- Открытие ссылок магазина, сообщества и мастерской Steam из других приложений непосредственно в Steam.
-- Автоматическое перенаправление, открытие при зажатой Ctrl или только в браузере.
-- Расширения для браузеров: Chrome пока недоступен, Firefox ожидает одобрения (отдельные настройки).
-- Светлая и тёмная темы; английский, русский, украинский и польский языки.
-- Системный трей, опциональный автозапуск с Windows и обновления внутри приложения.
-- Бесплатное портативное приложение для Windows x64 в одном EXE-файле.
+### Первый запуск
 
-### Начало работы
+1. Сохраните EXE в постоянной папке, куда у вас есть доступ на запись. Запустите программу и выберите привычный браузер.
+2. По инструкции в приложении назначьте **SteamRoute** для **HTTP** и **HTTPS** в параметрах Windows.
+3. Проверьте ссылку на профиль **viois** и укажите, где она открылась. Повторить настройку можно в разделе **Настройки → Инструкция**.
 
-1. Скачайте EXE из раздела **Releases** и сохраните его в постоянной папке.
-2. Запустите SteamRoute. Для обработки системных ссылок откройте настройку системных ссылок и назначьте SteamRoute для протоколов HTTP и HTTPS в настройках Windows. Для браузерных расширений этот шаг необязателен.
-3. Выберите режим перенаправления и воспользуйтесь кнопкой проверки ссылки.
-4. Начиная с версии 1.0.2, нажмите кнопку обновления при появлении новой версии. Программа скачает, проверит и заменит EXE, затем перезапустится. Настройки хранятся в `%LOCALAPPDATA%\SteamRoute`. Для обновления с более ранних версий необходимо один раз заменить EXE вручную.
+### Управление ссылками
 
-SteamRoute проверяет наличие обновлений при запуске и каждые шесть часов работы, если автоматическая проверка не отключена. Обновления устанавливаются только после нажатия кнопки обновления. Программа проверяет размер и контрольную сумму SHA-256 файла релиза на GitHub и пытается восстановить предыдущий EXE, если новая версия не запускается. Храните приложение в папке, доступной для записи вашему пользователю Windows.
+- **Главная** позволяет открывать ссылки Steam всегда в клиенте, всегда в браузере или в клиенте при зажатой клавише. Клавишу можно выбрать. Некоторые программы перехватывают сочетания клавиш.
+- **Правила** сохраняют два списка независимо. «Исключения» оставляют отмеченные страницы в браузере. «Только выбранные» разрешает открывать в Steam лишь отмеченные категории. Нажмите плюс, выберите одну или несколько категорий из 21 и подтвердите выбор. Основной режим и требование зажать клавишу сохраняются. Ссылки sharedfiles без уточнения типа относятся к мастерской.
+- **История** по умолчанию отключена. Доступны поиск, удаление записей и срок хранения 7, 30 или 90 дней. Страницы обмена и другие приватные разделы исключены. Если отдельно включить предпросмотр, программа будет запрашивать у Steam данные общедоступных страниц для новых подходящих записей.
+- **Настройки** позволяют выбрать русский, английский, украинский или польский язык, светлую или тёмную тему и один из семи акцентных цветов. Здесь же можно включить автозапуск и проверить обновления. При закрытии окна программа остаётся в трее.
 
-### Системные требования
+Внутри браузера расширение предлагает открыть поддерживаемую страницу в Steam. У расширений свои настройки. Инструкции по ручной установке для Chrome и Firefox доступны в приложении. Для постоянной установки в обычном Firefox нужна подпись Mozilla.
 
-Windows 10/11 x64 и установленный клиент Steam. EXE не имеет цифровой подписи, поэтому Windows может показать предупреждение SmartScreen. Автоматическая проверка обновлений использует GitHub. Программа не собирает историю посещений и аналитику.
+### Обновления и локальные данные
 
-SteamRoute — независимая утилита, не связанная с Valve Corporation.
+Начиная с 1.0.2 нажмите **Обновить**. Программа скачает файл, сверит размер и SHA-256 с данными релиза GitHub, заменит EXE и перезапустится. В более ранних версиях один раз замените EXE вручную. Автоматическую проверку при запуске и каждые шесть часов можно отключить.
+
+Настройки и история хранятся в `%LOCALAPPDATA%\SteamRoute` в файлах `settings.ini` и `history.db`. Перед удалением программы верните браузер для HTTP и HTTPS.
+
+Для работы нужны Windows 10/11 x64 и клиент Steam. У EXE нет цифровой подписи, поэтому возможно предупреждение SmartScreen. SteamRoute — независимая утилита, не связанная с Valve Corporation.
+
+[Поддержка](mailto:steamroute.support@gmail.com) · [История версий](https://github.com/pizdecprosto/SteamRoute/releases)

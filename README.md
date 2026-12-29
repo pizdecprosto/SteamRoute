@@ -2,9 +2,11 @@
 
 [English](#steamroute-20) · [Русский](#русский) · [Download for Windows x64](https://github.com/pizdecprosto/SteamRoute/releases/latest)
 
-Open Steam links from Discord, Telegram and other apps in the desktop client. Choose which Steam pages stay in your browser. Other websites go to the browser you select.
+Open Steam links from Discord, Telegram and other apps in the desktop client.
 
-<img src="docs/home.png" width="49%" alt="SteamRoute routing modes"> <img src="docs/rules.png" width="49%" alt="Only selected pages">
+<img src="docs/en-home.png" width="49%" alt="Home"> <img src="docs/en-rules.png" width="49%" alt="Conditions">
+
+<img src="docs/en-setup.png" width="49%" alt="First launch"> <img src="docs/en-settings.png" width="49%" alt="Settings and language selection">
 
 ## Getting started
 
@@ -21,9 +23,7 @@ Open Steam links from Discord, Telegram and other apps in the desktop client. Ch
 
 Browser extensions have separate settings. They offer an **Open in Steam** button on supported pages. Manual setup for Chrome and Firefox is available in Settings. Permanent installation in standard Firefox requires a signed extension.
 
-## Updates and local data
-
-Version 1.0.2 and later can update in place. Choose **Update** to download, verify the size and SHA-256 against the GitHub release, replace the EXE and restart. Earlier versions need one manual replacement. Automatic checks run at launch and every six hours unless disabled.
+## Local data
 
 Settings and optional history are stored in `%LOCALAPPDATA%\SteamRoute` as `settings.ini` and `history.db`. Before removing SteamRoute, restore your browser for HTTP and HTTPS.
 
@@ -37,9 +37,11 @@ Windows 10/11 x64 and the Steam desktop client are required. The EXE is unsigned
 
 [**Скачать для Windows x64**](https://github.com/pizdecprosto/SteamRoute/releases/latest)
 
-SteamRoute открывает ссылки Steam из Discord, Telegram и других приложений в клиенте Steam. Вы выбираете, какие страницы Steam оставить в браузере. Остальные сайты открываются в выбранном браузере.
+SteamRoute открывает ссылки Steam из Discord, Telegram и других приложений в клиенте Steam.
 
-<img src="docs/setup.png" width="49%" alt="Первый запуск и выбор браузера"> <img src="docs/settings.png" width="49%" alt="Меню выбора языка в настройках SteamRoute">
+<img src="docs/ru-home.png" width="49%" alt="Главная"> <img src="docs/ru-rules.png" width="49%" alt="Условия">
+
+<img src="docs/ru-setup.png" width="49%" alt="Первый запуск"> <img src="docs/ru-settings.png" width="49%" alt="Настройки и выбор языка">
 
 ### Первый запуск
 
@@ -56,9 +58,7 @@ SteamRoute открывает ссылки Steam из Discord, Telegram и др�
 
 Внутри браузера расширение предлагает открыть поддерживаемую страницу в Steam. У расширений свои настройки. Инструкции по ручной установке для Chrome и Firefox доступны в приложении. Для постоянной установки в обычном Firefox нужна подпись Mozilla.
 
-### Обновления и локальные данные
-
-Начиная с 1.0.2 нажмите **Обновить**. Программа скачает файл, сверит размер и SHA-256 с данными релиза GitHub, заменит EXE и перезапустится. В более ранних версиях один раз замените EXE вручную. Автоматическую проверку при запуске и каждые шесть часов можно отключить.
+### Локальные данные
 
 Настройки и история хранятся в `%LOCALAPPDATA%\SteamRoute` в файлах `settings.ini` и `history.db`. Перед удалением программы верните браузер для HTTP и HTTPS.
 

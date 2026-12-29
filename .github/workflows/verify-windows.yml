@@ -14,8 +14,8 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $exe = Resolve-Path release/SteamRoute-2.0.3.exe
-          if ((Get-FileHash $exe).Hash -ne '2389e7e941eaa30b8b7e283ae12da1922c8ecefa03ddfcacba9eed801949562e') {throw 'Checksum mismatch'}
+          $exe = Resolve-Path release/SteamRoute-2.0.4.exe
+          if ((Get-FileHash $exe).Hash -ne '21dc45497c4bf5cc155fcb6d8e5fb3538fee42c97ea84c854ec508908bb92b51') {throw 'Checksum mismatch'}
           Add-Type -AssemblyName System.Drawing
           Add-Type @'
           using System;
@@ -50,18 +50,25 @@ jobs:
             for($i=0;$i -lt $raw.Length;$i+=4800){Write-Host "SCREEN-$name-$i=$($raw.Substring($i,[Math]::Min(4800,$raw.Length-$i)))"}
           }
           if(!(Select-String -Quiet -Path $ini -Pattern '^SetupStep=1')){throw 'Missing welcome step'}
+          function Lang($code) {
+            if(!(Select-String -Quiet -Path $ini -Pattern "^Language=$code$")){throw "Wrong language $code"}
+          }
+          function Key($k){
+            [void][UI]::SendMessage($h,256,[IntPtr]$k,[IntPtr]0)
+            Start-Sleep -Milliseconds 100
+          }
+          ClickAt 638 40
+          ClickAt 564 95
+          Lang ru
           CapturePage setup
+          ClickAt 640 40
+          Key 40
+          Key 13
+          Lang en
+          Start-Sleep -Milliseconds 200
           ClickAt 88 568
           if(!(Select-String -Quiet -Path $ini -Pattern '^SetupStep=0')){throw 'Cannot finish onboarding'}
           CapturePage home
-          foreach($x in 706,436,568,313,707,315) {
-            $pos=[IntPtr](65536*40+$x)
-            [void][UI]::SendMessage($h,513,[IntPtr]1,$pos)
-            [void][UI]::SendMessage($h,514,[IntPtr]0,$pos)
-            Start-Sleep -Milliseconds 45
-          }
-          Start-Sleep -Milliseconds 260
-          CapturePage returned
           ClickAt 568 40
           ClickAt 381 567
           ClickAt 90 166
@@ -89,7 +96,34 @@ jobs:
           ClickAt 716 40
           ClickAt 502 164
           if(!(Select-String -Quiet -Path $ini -Pattern '^Accent=3$')){throw 'Accent toggle'}
+          ClickAt 260 112
+          CapturePage languages
+          Key 27
+          Lang en
+          ClickAt 260 112
+          ClickAt 260 261
+          Lang uk
+          ClickAt 260 112
+          Key 35
+          Key 13
+          Lang pl
+          ClickAt 260 112
+          ClickAt 500 165
+          Lang pl
+          ClickAt 260 112
+          ClickAt 260 173
+          Lang ru
+          ClickAt 565 40
+          CapturePage russian
+          ClickAt 714 40
+          ClickAt 260 112
           CapturePage settings
+          Key 27
+          ClickAt 656 112
+          ClickAt 260 112
+          CapturePage light
+          Key 27
+          Write-Host "PASS all language picker checks"
           $p.Refresh()
           if($p.HasExited){throw "Unexpected exit $($p.ExitCode)"}
           Stop-Process -Id $p.Id

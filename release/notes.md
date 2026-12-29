@@ -1,12 +1,10 @@
-## What's new in 1.0.1
+## SteamRoute 1.0.2
 
-- Added language selection: **English, Russian, Ukrainian and Polish**.
-- The initial language follows Windows; users can switch languages in the main window or tray menu.
-- Localized the application controls, tray menu, notifications and update status messages.
-- The selected language is saved locally and takes effect without restarting.
-- Kept the portable Windows x64 executable, light/dark themes, system link routing and GitHub update notifications.
+- Added in-app updates from GitHub Releases. SteamRoute detects a new stable release and offers an **Update** button; it never installs silently.
+- Downloads the matching Windows x64 EXE over HTTPS and checks its size, SHA-256 digest and executable format before replacing the running application.
+- Restarts automatically, preserving the existing EXE path, AppData settings, language, theme, link routing, and autostart. Keeps a temporary backup and attempts rollback if the new version fails to launch.
+- Browser extensions and all previous routing features are unchanged.
 
-### Update
-Exit the previous SteamRoute tray process, download the EXE below and replace the old file or start the new version. Existing settings are preserved.
+**Upgrading from 1.0.0 or 1.0.1:** exit SteamRoute in the tray, replace the EXE once, and launch 1.0.2. Subsequent releases can be installed from the app. A writable application folder is required.
 
-The browser extensions are unchanged. This unsigned Windows build passed automated checks; native Windows UI and network behavior still need runtime verification.
+Windows x64, unsigned executable. Release parsing, build and resource checks passed; the Windows update flow still needs a live runtime test.

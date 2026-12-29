@@ -10,7 +10,7 @@ Open Steam links directly in the desktop client.
 - Choose automatic routing, Ctrl + Click or browser-only mode.
 - Browser extensions for Chrome and Firefox (separate settings).
 - Light and dark themes; English, Russian, Ukrainian and Polish.
-- System tray, optional Windows startup and update notifications.
+- System tray, optional Windows startup and in-app updates.
 - Portable single-file Windows x64 executable — free to use.
 
 ## Getting started
@@ -18,9 +18,9 @@ Open Steam links directly in the desktop client.
 1. Download the EXE from **Releases** and save it in a permanent location.
 2. Run SteamRoute. For system-wide link handling, use **Configure system links** and select SteamRoute for HTTP and HTTPS in Windows Settings. This step is optional for browser extensions.
 3. Choose your routing mode. Click **Test link** to test your configuration.
-4. To update, exit the previous tray process, download the new EXE and launch it. Settings are saved in `%LOCALAPPDATA%\SteamRoute`.
+4. Starting with 1.0.2, click **Update** when a new release is available. The app downloads, verifies, replaces the EXE and restarts. Settings are saved in `%LOCALAPPDATA%\SteamRoute`. To upgrade from older versions, replace the EXE manually once.
 
-SteamRoute checks for releases when it starts and every six hours while running, unless automatic checks are disabled. The update button opens the official release page; it does not silently install binaries.
+SteamRoute checks for releases when it starts and every six hours while running, unless automatic checks are disabled. Updates are installed only after you click Update. SteamRoute checks the matching release asset's size and SHA-256 digest from GitHub and attempts to restore the previous EXE if the new one cannot launch. Keep the executable in a folder writable by your Windows user.
 
 ## Requirements
 

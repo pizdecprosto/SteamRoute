@@ -14,8 +14,8 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $exe = Resolve-Path release/SteamRoute-2.0.2.exe
-          if ((Get-FileHash $exe).Hash -ne '11e9302a5ef22da1ad447c127c7ad06e7d3b68edfffb1e00cdda49ac2d57a7d1') {throw 'Checksum mismatch'}
+          $exe = Resolve-Path release/SteamRoute-2.0.3.exe
+          if ((Get-FileHash $exe).Hash -ne '2389e7e941eaa30b8b7e283ae12da1922c8ecefa03ddfcacba9eed801949562e') {throw 'Checksum mismatch'}
           Add-Type -AssemblyName System.Drawing
           Add-Type @'
           using System;
@@ -58,9 +58,9 @@ jobs:
             $pos=[IntPtr](65536*40+$x)
             [void][UI]::SendMessage($h,513,[IntPtr]1,$pos)
             [void][UI]::SendMessage($h,514,[IntPtr]0,$pos)
-            Start-Sleep -Milliseconds 85
+            Start-Sleep -Milliseconds 45
           }
-          Start-Sleep -Milliseconds 420
+          Start-Sleep -Milliseconds 260
           CapturePage returned
           ClickAt 568 40
           ClickAt 381 567

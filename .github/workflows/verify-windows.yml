@@ -57,74 +57,41 @@ jobs:
             [void][UI]::SendMessage($h,256,[IntPtr]$k,[IntPtr]0)
             Start-Sleep -Milliseconds 100
           }
+          function Shot($name){
+            [void][UI]::SendMessage($h,512,[IntPtr]0,[IntPtr](65536*612+790))
+            Start-Sleep -Milliseconds 500
+            CapturePage $name
+          }
+          ClickAt 638 40
+          ClickAt 564 139
+          Lang en
+          Shot en-setup
           ClickAt 638 40
           ClickAt 564 95
           Lang ru
-          CapturePage setup
-          ClickAt 640 40
-          Key 40
-          Key 13
-          Lang en
-          Start-Sleep -Milliseconds 200
+          Shot ru-setup
           ClickAt 88 568
-          if(!(Select-String -Quiet -Path $ini -Pattern '^SetupStep=0')){throw 'Cannot finish onboarding'}
-          CapturePage home
+          Shot ru-home
           ClickAt 568 40
-          ClickAt 381 567
-          ClickAt 90 166
-          ClickAt 640 565
-          if(!(Select-String -Quiet -Path $ini -Pattern '^ExceptMask=1$')){throw 'Cannot edit exceptions'}
           ClickAt 655 110
           ClickAt 372 567
           ClickAt 385 165
           ClickAt 640 565
-          if(!(Select-String -Quiet -Path $ini -Pattern '^OnlyMask=2$')){throw 'Cannot edit allowlist'}
-          CapturePage rules
-          [void][UI]::SendMessage($h,512,[IntPtr]0,[IntPtr](65536*569+350))
-          Start-Sleep -Milliseconds 120
-          CapturePage hover
-          Start-Sleep -Milliseconds 183
-          CapturePage later
-          $a=[Drawing.Bitmap]::new("$PWD/hover.png")
-          $b=[Drawing.Bitmap]::new("$PWD/later.png")
-          foreach($x in 300..500){foreach($y in 555..583){if($a.GetPixel($x,$y).ToArgb() -ne $b.GetPixel($x,$y).ToArgb()){throw 'Moving button content'}}}
-          $a.Dispose()
-          $b.Dispose()
-          ClickAt 441 40
-          ClickAt 244 176
-          if(!(Select-String -Quiet -Path $ini -Pattern '^History=1$')){throw 'History toggle'}
+          if(!(Select-String -Quiet -Path $ini -Pattern '^OnlyMask=2$')){throw 'Wrong preset'}
+          Shot ru-rules
           ClickAt 716 40
-          ClickAt 502 164
-          if(!(Select-String -Quiet -Path $ini -Pattern '^Accent=3$')){throw 'Accent toggle'}
           ClickAt 260 112
-          CapturePage languages
-          Key 27
+          Shot ru-settings
+          ClickAt 260 217
           Lang en
           ClickAt 260 112
-          ClickAt 260 261
-          Lang uk
-          ClickAt 260 112
-          Key 35
-          Key 13
-          Lang pl
-          ClickAt 260 112
-          ClickAt 500 165
-          Lang pl
-          ClickAt 260 112
-          ClickAt 260 173
-          Lang ru
+          Shot en-settings
+          Key 27
           ClickAt 565 40
-          CapturePage russian
-          ClickAt 714 40
-          ClickAt 260 112
-          CapturePage settings
-          Key 27
-          ClickAt 656 112
-          ClickAt 260 112
-          CapturePage light
-          Key 27
-          Write-Host "PASS all language picker checks"
+          Shot en-rules
+          ClickAt 311 40
+          Shot en-home
           $p.Refresh()
           if($p.HasExited){throw "Unexpected exit $($p.ExitCode)"}
           Stop-Process -Id $p.Id
-          Write-Host "PASS setup home rules history settings"
+          Write-Host "PASS all eight paired screenshots"

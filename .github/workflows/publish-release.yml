@@ -1,0 +1,50 @@
+name: Publish SteamRoute release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'release/version.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: steamroute-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Fetch and verify the prepared release
+        shell: bash
+        run: |
+          set -euo pipefail
+          get_file() {
+            gh api --method GET -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$1?ref=$GITHUB_SHA"
+          }
+          get_file release/version.txt > version.txt
+          version="$(cat version.txt)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          exe="SteamRoute-$version.exe"
+          get_file "release/$exe" > "$exe"
+          get_file release/sha256.txt > expected.sha256
+          get_file release/notes.md > notes.md
+          sha256sum --check expected.sha256
+          echo "RELEASE_VERSION=$version" >> "$GITHUB_ENV"
+      - name: Publish new release without overwriting an existing release
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$RELEASE_VERSION"
+          tag="v$version"
+          exe="SteamRoute-$version.exe"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release view "$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite." >&2
+            exit 1
+          fi
+          gh release create "$tag" "$exe" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "SteamRoute $version" --notes-file notes.md --latest

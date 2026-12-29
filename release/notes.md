@@ -1,3 +1,3 @@
-Tab transitions now take half the time, with gradual acceleration and braking. Adjacent tabs take 157 ms and the content fade takes 115 ms. A high-resolution timer and cached page rendering reduce frame delays.
+The Rules tab is now **Conditions** (Условия / Умови / Warunki). The new language picker in setup and Settings follows your theme and accent color. Use the mouse or arrow keys and Enter. Esc cancels the choice. Existing routing preferences are unchanged.
 
-Переходы между вкладками стали вдвое быстрее. Плавный разгон и торможение сохранились. Переключение на соседнюю вкладку занимает 157 мс, смена содержимого — 115 мс. Во время движения приложение использует таймер высокой точности и повторно использует готовое изображение страницы.
+Вкладка «Правила» теперь называется **«Условия»**. При первом запуске и в настройках появилось новое меню языка с плавным раскрытием, подсветкой и галочкой у выбранного языка. Можно использовать мышь или стрелки и Enter. Esc закрывает меню без изменений. Оба списка условий сохраняются.

@@ -21,7 +21,7 @@ Open Steam links from Discord, Telegram and other apps in the desktop client.
 - **History** is off by default. Enable it to search recent Steam links, delete entries or keep them for 7, 30 or 90 days. Sensitive pages such as trades are excluded. Optional previews request public page data from Steam for new eligible entries.
 - **Settings** lets you choose a theme, one of seven accent colors, Windows startup and update checks. Open the language menu here or during setup. Choose English, Russian, Ukrainian or Polish with the mouse or use the arrow keys and Enter. Press Esc to cancel. Closing the window keeps SteamRoute in the tray.
 
-Browser extensions have separate settings. They offer an **Open in Steam** button on supported pages. Manual setup for Chrome and Firefox is available in Settings. Permanent installation in standard Firefox requires a signed extension.
+Browser extensions have separate settings. They offer an **Open in Steam** button on supported pages. Manual setup for Chrome and Firefox is available in Settings.
 
 ## Local data
 
@@ -56,7 +56,7 @@ SteamRoute открывает ссылки Steam из Discord, Telegram и др�
 - **История** по умолчанию отключена. Доступны поиск, удаление записей и срок хранения 7, 30 или 90 дней. Страницы обмена и другие приватные разделы исключены. Если отдельно включить предпросмотр, программа будет запрашивать у Steam данные общедоступных страниц для новых подходящих записей.
 - **Настройки** позволяют выбрать русский, английский, украинский или польский язык, светлую или тёмную тему и один из семи акцентных цветов. Меню языка доступно и при первом запуске. Выберите язык мышью или стрелками и нажмите Enter. Чтобы отменить выбор, нажмите Esc. Здесь же можно включить автозапуск и проверить обновления. При закрытии окна программа остаётся в трее.
 
-Внутри браузера расширение предлагает открыть поддерживаемую страницу в Steam. У расширений свои настройки. Инструкции по ручной установке для Chrome и Firefox доступны в приложении. Для постоянной установки в обычном Firefox нужна подпись Mozilla.
+Внутри браузера расширение предлагает открыть поддерживаемую страницу в Steam. У расширений свои настройки. Инструкции по ручной установке для Chrome и Firefox доступны в приложении.
 
 ### Локальные данные
 

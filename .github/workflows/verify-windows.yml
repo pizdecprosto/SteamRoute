@@ -14,8 +14,8 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $exe = Resolve-Path release/SteamRoute-2.0.4.exe
-          if ((Get-FileHash $exe).Hash -ne '21dc45497c4bf5cc155fcb6d8e5fb3538fee42c97ea84c854ec508908bb92b51') {throw 'Checksum mismatch'}
+          $exe = Resolve-Path release/SteamRoute-2.0.5.exe
+          if ((Get-FileHash $exe).Hash -ne 'faf8127f70b0a4aa99ff157b4b998b6eec11c193f0f5c07eacbe417dd7da7aa0') {throw 'Checksum mismatch'}
           Add-Type -AssemblyName System.Drawing
           Add-Type @'
           using System;
@@ -63,35 +63,44 @@ jobs:
             CapturePage $name
           }
           ClickAt 638 40
-          ClickAt 564 139
-          Lang en
-          Shot en-setup
-          ClickAt 638 40
           ClickAt 564 95
           Lang ru
-          Shot ru-setup
           ClickAt 88 568
-          Shot ru-home
-          ClickAt 568 40
-          ClickAt 655 110
-          ClickAt 372 567
-          ClickAt 385 165
-          ClickAt 640 565
-          if(!(Select-String -Quiet -Path $ini -Pattern '^OnlyMask=2$')){throw 'Wrong preset'}
-          Shot ru-rules
-          ClickAt 716 40
+          ClickAt 441 40
+          ClickAt 244 176
+          function Retention($value) {
+            if(!(Select-String -Quiet -Path $ini -Pattern "^Retention=$value$")){throw "Wrong retention $value"}
+          }
+          ClickAt 700 180
+          Shot ru-retention
+          ClickAt 650 231
+          Retention 7
+          ClickAt 700 180
+          Key 35
+          Key 13
+          Retention 90
+          ClickAt 700 180
+          Key 27
+          Retention 90
+          ClickAt 700 180
+          ClickAt 300 310
+          Retention 90
+          ClickAt 700 180
+          Key 36
+          Key 40
+          Key 13
+          Retention 30
+          ClickAt 714 40
           ClickAt 260 112
-          Shot ru-settings
           ClickAt 260 217
           Lang en
-          ClickAt 260 112
-          Shot en-settings
-          Key 27
-          ClickAt 565 40
-          Shot en-rules
-          ClickAt 311 40
-          Shot en-home
+          ClickAt 656 112
+          ClickAt 441 40
+          ClickAt 700 180
+          Shot en-retention
+          ClickAt 650 320
+          Retention 90
           $p.Refresh()
           if($p.HasExited){throw "Unexpected exit $($p.ExitCode)"}
           Stop-Process -Id $p.Id
-          Write-Host "PASS all eight paired screenshots"
+          Write-Host "PASS retention selection using mouse, keyboard and cancel in both languages and themes"

@@ -1,3 +1,3 @@
-The Rules tab is now **Conditions** (Условия / Умови / Warunki). The new language picker in setup and Settings follows your theme and accent color. Use the mouse or arrow keys and Enter. Esc cancels the choice. Existing routing preferences are unchanged.
+History retention now uses the same animated glass dropdown as the language selector. Choose 7, 30 or 90 days using the mouse or keyboard. Both themes and all accent colors are supported.
 
-Вкладка «Правила» теперь называется **«Условия»**. При первом запуске и в настройках появилось новое меню языка с плавным раскрытием, подсветкой и галочкой у выбранного языка. Можно использовать мышь или стрелки и Enter. Esc закрывает меню без изменений. Оба списка условий сохраняются.
+В истории появился стеклянный список выбора срока хранения в стиле меню языка. Доступны 7, 30 и 90 дней, выбор мышью и клавиатурой, галочка текущего значения и отмена по Esc.

@@ -1,1 +1,1 @@
-21dc45497c4bf5cc155fcb6d8e5fb3538fee42c97ea84c854ec508908bb92b51  SteamRoute-2.0.4.exe
+faf8127f70b0a4aa99ff157b4b998b6eec11c193f0f5c07eacbe417dd7da7aa0  SteamRoute-2.0.5.exe
